@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic AI Adoption Roadmap — Mercury Services</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#0a0e1a;--bg2:#111827;--card:#1a2035;--card-h:#1f2847;--code:#0d1117;--t1:#e2e8f0;--t2:#94a3b8;--t3:#64748b;--g:#34d399;--gd:#065f46;--b:#60a5fa;--bd:#1e3a5f;--y:#fbbf24;--yd:#78350f;--r:#f87171;--rd:#7f1d1d;--p:#a78bfa;--pd:#4c1d95;--c:#22d3ee;--o:#fb923c;--br:#1e293b;--br2:#334155;--nav:280px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',-apple-system,sans-serif;background:var(--bg);color:var(--t1);line-height:1.7;overflow-x:hidden}
+.sidebar{position:fixed;top:0;left:0;width:var(--nav);height:100vh;background:var(--bg2);border-right:1px solid var(--br);overflow-y:auto;z-index:100;padding:24px 0;transition:transform .3s}
+.sb-brand{padding:0 20px 20px;border-bottom:1px solid var(--br);margin-bottom:16px}
+.sb-brand h2{font-size:14px;font-weight:700;background:linear-gradient(135deg,var(--g),var(--c));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.5px;text-transform:uppercase}
+.sb-brand p{font-size:11px;color:var(--t3);margin-top:4px}
+.ns{padding:8px 16px}.ns-t{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--t3);letter-spacing:1.5px;margin-bottom:8px;padding:0 8px}
+a.nl{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--t2);font-size:13px;font-weight:500;transition:all .2s;text-decoration:none;margin-bottom:2px}
+a.nl:hover{background:var(--card);color:var(--t1)}a.nl.active{background:var(--bd);color:var(--b)}
+.ni{font-size:16px;width:24px;text-align:center}.np{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.main{margin-left:var(--nav);padding:40px 60px 80px;max-width:1100px}
+.hero{background:linear-gradient(135deg,var(--card) 0%,rgba(96,165,250,.08) 100%);border:1px solid var(--br2);border-radius:16px;padding:48px;margin-bottom:48px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.06),transparent 70%)}
+.hero h1{font-size:36px;font-weight:800;line-height:1.2;margin-bottom:12px;background:linear-gradient(135deg,#fff 0%,var(--c) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{font-size:18px;color:var(--t2);font-weight:400;margin-bottom:24px}
+.hm{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--t3)}.hm span{display:flex;align-items:center;gap:6px}
+.hm .tag{background:var(--bd);color:var(--b);padding:4px 12px;border-radius:20px;font-weight:600;font-size:12px}
+.sb{background:linear-gradient(135deg,rgba(34,211,238,.05),rgba(96,165,250,.05));border:1px solid rgba(34,211,238,.2);border-radius:12px;padding:32px;margin-bottom:48px}
+.sb h2{font-size:20px;color:var(--c);margin-bottom:12px}.sb p{color:var(--t2);font-size:15px;margin-bottom:16px}
+.pt{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0 48px}
+.pc{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:20px;transition:all .3s;cursor:pointer;overflow:hidden}
+.pc:hover{transform:translateY(-4px)}.pc.g{border-top:3px solid var(--g)}.pc.g:hover{box-shadow:0 0 20px rgba(52,211,153,.15)}
+.pc.bl{border-top:3px solid var(--b)}.pc.bl:hover{box-shadow:0 0 20px rgba(96,165,250,.15)}
+.pc.yl{border-top:3px solid var(--y)}.pc.yl:hover{box-shadow:0 0 20px rgba(251,191,36,.15)}
+.pc.rd{border-top:3px solid var(--r)}.pc.rd:hover{box-shadow:0 0 20px rgba(248,113,113,.15)}
+.pc .pn{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.pc.g .pn{color:var(--g)}.pc.bl .pn{color:var(--b)}.pc.yl .pn{color:var(--y)}.pc.rd .pn{color:var(--r)}
+.pc h3{font-size:16px;font-weight:700;margin-bottom:4px}.pc .tl{font-size:12px;color:var(--t3);margin-bottom:8px}.pc p{font-size:13px;color:var(--t2);line-height:1.5}
+.sec{margin-bottom:56px;scroll-margin-top:32px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--br)}
+.si{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.si.g{background:var(--gd)}.si.bl{background:var(--bd)}.si.yl{background:var(--yd)}.si.rd{background:var(--rd)}.si.pp{background:var(--pd)}
+.sh h2{font-size:24px;font-weight:700}
+.pb{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+.pb-g{background:var(--gd);color:var(--g)}.pb-b{background:var(--bd);color:var(--b)}.pb-y{background:var(--yd);color:var(--y)}.pb-r{background:var(--rd);color:var(--r)}
+.ss{margin-bottom:32px}.ss h3{font-size:18px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ss h4{font-size:15px;font-weight:600;color:var(--b);margin-bottom:8px}.ss p,.ss li{color:var(--t2);font-size:14px;margin-bottom:8px}
+.ss ul{padding-left:20px;margin:8px 0}
+.col{background:var(--card);border:1px solid var(--br);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.col-h{padding:16px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .2s;user-select:none}
+.col-h:hover{background:var(--card-h)}.col-h h4{font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;color:var(--t1);margin:0}
+.col-a{transition:transform .3s;font-size:14px;color:var(--t3)}.col.open .col-a{transform:rotate(90deg)}
+.col-b{max-height:0;overflow:hidden;transition:max-height .4s ease}.col.open .col-b{max-height:8000px}.col-c{padding:0 20px 20px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+th{background:var(--bg2);padding:10px 14px;text-align:left;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--t3);border-bottom:1px solid var(--br2)}
+td{padding:10px 14px;border-bottom:1px solid var(--br);color:var(--t2);vertical-align:top}tr:hover td{background:rgba(96,165,250,.03)}
+pre{background:var(--code);border:1px solid var(--br);border-radius:8px;padding:16px 20px;overflow-x:auto;margin:12px 0;font-size:12.5px;line-height:1.6}
+code{font-family:'JetBrains Mono',monospace}p code,td code,li code{background:var(--code);border:1px solid var(--br);padding:2px 6px;border-radius:4px;font-size:12px;color:var(--c)}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin:16px 0}
+.ac{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:20px;transition:all .3s;border-left:3px solid var(--b)}
+.ac:hover{border-color:var(--c);box-shadow:0 0 20px rgba(96,165,250,.15);transform:translateY(-2px)}
+.ac .an{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--bd);color:var(--b);font-size:13px;font-weight:700;margin-bottom:8px}
+.ac h4{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--t1)}.ac p{font-size:13px;color:var(--t2);line-height:1.5}
+.ac .tr{font-size:11px;color:var(--y);margin-top:8px;font-weight:500}
+.fb{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:24px;margin:16px 0;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.8;color:var(--c);overflow-x:auto;white-space:pre}
+.mr{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.mb{background:var(--card);border:1px solid var(--br);border-radius:10px;padding:14px 18px;flex:1;min-width:200px}
+.mb .l{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.5px}.mb .v{font-size:22px;font-weight:700;margin-top:4px}
+.mb .v.g{color:var(--g)}.mb .v.bl{color:var(--b)}.mb .v.yl{color:var(--y)}.mb .v.rd{color:var(--r)}
+.co{border-radius:10px;padding:16px 20px;margin:16px 0;font-size:14px;display:flex;gap:12px}
+.co.i{background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.2)}
+.co.s{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2)}
+.co.w{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2)}
+.co-i{font-size:18px;flex-shrink:0;line-height:1.5}.co p{margin:0;color:var(--t2)}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:16px 0}
+.tc{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:20px}
+.tc .db{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:12px}
+.d30{background:var(--gd);color:var(--g)}.d60{background:var(--bd);color:var(--b)}.d90{background:var(--yd);color:var(--y)}.d180{background:var(--rd);color:var(--r)}
+.tc ul{list-style:none;padding:0}.tc li{padding:6px 0;font-size:13px;color:var(--t2);display:flex;align-items:flex-start;gap:8px}
+.tc li::before{content:'\2192';color:var(--c);flex-shrink:0;margin-top:1px}
+.ry{color:var(--g);font-weight:600}.rw{color:var(--y);font-weight:600}
+.footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--br);font-size:13px;color:var(--t3)}
+.mt{display:none;position:fixed;top:12px;left:12px;z-index:200;background:var(--card);border:1px solid var(--br);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--t1);font-size:18px}
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0;padding:24px 20px 60px}.mt{display:block}.pt{grid-template-columns:1fr 1fr}.hero h1{font-size:26px}.hero{padding:28px}}
+@media(max-width:600px){.pt{grid-template-columns:1fr}.ag{grid-template-columns:1fr}}
+</style></head><body>
+<button class="mt" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<nav class="sidebar"><div class="sb-brand"><h2>🚀 Agentic AI Roadmap</h2><p>Mercury Services — v4.1</p></div>
+<div class="ns"><div class="ns-t">Overview</div><a class="nl" href="#hero"><span class="ni">📋</span> Quick Summary</a><a class="nl" href="#landscape"><span class="ni">🌍</span> The Landscape</a></div>
+<div class="ns"><div class="ns-t">Phases</div>
+<a class="nl" href="#phase1"><span class="np" style="background:var(--g)"></span> Phase 1 — Augment</a>
+<a class="nl" href="#p1-mcp"><span class="ni" style="font-size:12px">🔌</span> MCP Foundation</a>
+<a class="nl" href="#phase2"><span class="np" style="background:var(--b)"></span> Phase 2 — Assist</a>
+<a class="nl" href="#p2-agents"><span class="ni" style="font-size:12px">🤖</span> The Nine Agents</a>
+<a class="nl" href="#phase3"><span class="np" style="background:var(--y)"></span> Phase 3 — Orchestrate</a>
+<a class="nl" href="#phase4"><span class="np" style="background:var(--r)"></span> Phase 4 — Evolve</a>
+<a class="nl" href="#p4-bi"><span class="ni" style="font-size:12px">📊</span> Business Intelligence</a>
+<a class="nl" href="#p4-otel"><span class="ni" style="font-size:12px">📡</span> AgentOps / OTel</a></div>
+<div class="ns"><div class="ns-t">Execution</div><a class="nl" href="#qw"><span class="ni">⚡</span> Quick Wins</a><a class="nl" href="#appendix"><span class="ni">📎</span> Appendix</a></div></nav>
+
+<div class="main">
+<div class="hero" id="hero"><h1>Agentic AI Adoption Roadmap for the SDLC</h1>
+<p class="sub">From Copilot to Autonomous Pipelines — A Four-Phase Engineering Strategy</p>
+<div class="hm"><span>👤 <strong>Arijit Kundu</strong></span><span>🏢 Ocean Shipping & Freight Booking Platform</span><span>📅 March 2026</span><span class="tag">v4.1 — Living Document</span></div></div>
+
+<div class="sb"><h2>📋 Quick Summary</h2>
+<p>A <strong>four-phase, 12-month strategy</strong> to embed agentic AI across the SDLC for our ocean shipping booking platform. Progresses from developer augmentation through purpose-built agents, multi-agent orchestration via AWS Step Functions, to self-evolving systems with vector-embedded institutional knowledge.</p>
+<p><strong>Core insight:</strong> AI adoption is not a tools problem — it's a <em>workflow architecture</em> problem.</p></div>
+
+<div class="pt">
+<div class="pc g" onclick="document.getElementById('phase1').scrollIntoView({behavior:'smooth'})"><div class="pn">Phase 1</div><h3>🟢 Augment</h3><div class="tl">Months 1–3</div><p>AI-assisted coding, TDD prompts, MCP foundation, baselines</p></div>
+<div class="pc bl" onclick="document.getElementById('phase2').scrollIntoView({behavior:'smooth'})"><div class="pn">Phase 2</div><h3>🔵 Assist</h3><div class="tl">Months 4–6</div><p>9 purpose-built agents: tests, reviews, docs, data, triage, security</p></div>
+<div class="pc yl" onclick="document.getElementById('phase3').scrollIntoView({behavior:'smooth'})"><div class="pn">Phase 3</div><h3>🟡 Orchestrate</h3><div class="tl">Months 7–9</div><p>Step Functions pipelines with human-in-the-loop approvals</p></div>
+<div class="pc rd" onclick="document.getElementById('phase4').scrollIntoView({behavior:'smooth'})"><div class="pn">Phase 4</div><h3>🔴 Evolve</h3><div class="tl">Months 10–12</div><p>Vector KB, BI layer, self-improving agents, OTel observability</p></div></div>
+
+<!-- LANDSCAPE -->
+<div class="sec" id="landscape"><div class="sh"><div class="si pp">🌍</div><h2>The Landscape</h2></div>
+<div class="mr"><div class="mb"><div class="l">Developer AI Adoption</div><div class="v g">~65%</div><div style="font-size:12px;color:var(--t3)">Individual — workflow integration lags</div></div>
+<div class="mb"><div class="l">SDLC Bottlenecks</div><div class="v yl">4 Key Areas</div><div style="font-size:12px;color:var(--t3)">Reviews, tests, docs, data lookups</div></div>
+<div class="mb"><div class="l">Knowledge Loss Risk</div><div class="v rd">High</div><div style="font-size:12px;color:var(--t3)">Confluence drift, tribal knowledge</div></div></div>
+<div class="co i"><span class="co-i">🚢</span><p><strong>Domain complexity:</strong> Ocean shipping — 80+ carriers, FCL/LCL/RoRo/breakbulk/specialty, SI/BL regulatory docs, ERP/TMS integrations, spot rates, VAS, real-time schedules. Generic AI tools cannot handle this without customization.</p></div></div>
+
+<!-- PHASE 1 -->
+<div class="sec" id="phase1"><div class="sh"><div class="si g">🟢</div><h2>Phase 1: Augment</h2><span class="pb pb-g">Months 1–3</span></div>
+<p style="color:var(--t2);font-size:15px;margin-bottom:16px;font-style:italic">"Standardize the floor so innovation can raise the ceiling."</p>
+
+<div class="ss"><h3>📏 Baselines (Week 1–2)</h3>
+<table><tr><th>Metric</th><th>How</th><th>Tool</th></tr>
+<tr><td>⏱️ Story → PR time</td><td>Jira timestamps</td><td>Jira API</td></tr>
+<tr><td>⏱️ PR → merged</td><td>GitHub PR analytics</td><td>GitHub API</td></tr>
+<tr><td>🧪 Test coverage %</td><td>JaCoCo per module</td><td>Jenkins</td></tr>
+<tr><td>🐛 Defect escape rate</td><td>Bugs after merge</td><td>Jira</td></tr>
+<tr><td>📝 Doc freshness</td><td>Confluence vs code dates</td><td>Confluence API</td></tr>
+<tr><td>🤖 AI acceptance rate</td><td>Copilot suggestions</td><td>Copilot metrics</td></tr></table></div>
+
+<div class="ss"><h3>🏗️ AGENTS.md + *.instructions.md</h3>
+<div class="col"><div class="col-h" onclick="this.parentElement.classList.toggle('open')"><h4>📁 mercury-services/ structure</h4><span class="col-a">▶</span></div>
+<div class="col-b"><div class="col-c"><pre><code>mercury-services/
+├── .github/
+│   ├── copilot-instructions.md
+│   └── prompts/ (tdd, story-chunking, code-review, booking-scaffold)
+├── AGENTS.md
+├── booking/
+│   ├── AGENTS.md
+│   ├── booking-service.instructions.md
+│   ├── src/ └── test/
+├── platform/
+│   ├── AGENTS.md
+├── shipping-instructions/
+│   ├── AGENTS.md
+│   ├── si-validation.instructions.md
+│   ├── edi.instructions.md
+├── rate-engine/
+│   ├── AGENTS.md
+│   ├── pricing.instructions.md</code></pre></div></div></div>
+
+<div class="col open"><div class="col-h" onclick="this.parentElement.classList.toggle('open')"><h4>📄 booking-service.instructions.md</h4><span class="col-a">▶</span></div>
+<div class="col-b"><div class="col-c"><pre><code># Booking Service Instructions
+## Context: Ocean shipping bookings (FCL, LCL, RoRo, breakbulk, specialty)
+## Lifecycle: Quote → Book → Confirm → Amend → SI → BL → Cargo Movement → Delivery
+## Rules:
+- Carrier resolution: SCAC via CarrierRegistry (never assume from name)
+- Booker resolution: BookerProfile (shipper/forwarder/agent)
+- Alias resolution: AliasService before create/update
+- Enrichment: Package→UN/CEFACT, Container→ISO 6346, Locations→UN/LOCODE
+- Subscriptions: SubscriptionEngine (never hardcode notifications)
+- Preferences: Check CustomerPreferences before system defaults</code></pre></div></div></div></div>
+
+<div class="ss" id="p1-mcp"><h3>🔌 MCP Server Foundation</h3>
+<div class="fb">VS Code (Host)
+├── Copilot (MCP Client) ──→ Session Server (DynamoDB persistence)
+└── Claude  (MCP Client) ──→ Context Server (Confluence + Jira + AGENTS.md)
+
+Phase progression:
+  Phase 1 → Session persistence + context loading
+  Phase 2 → Each agent becomes an MCP server
+  Phase 3 → Step Functions orchestrate across MCP servers
+  Phase 4 → Full OTel GenAI instrumentation</div>
+<div class="co i"><span class="co-i">📌</span><p><strong>MCP-based telemetry bridge</strong> (agent observability via MCP) — to be designed and implemented in Phase 2 &amp; 3.</p></div>
+<p>Phase 1 MCP demo target: Session context working — <strong>Week 3–4</strong>.</p></div>
+
+<div class="ss"><h3>🧪 TDD Prompts + Story Chunking</h3>
+<div class="fb">Developer writes requirement → 🔴 RED: AI generates failing test
+   → 🟢 GREEN: AI generates minimal implementation
+   → 🔵 REFACTOR: AI suggests improvements → Developer reviews, commits</div>
+<p>Phase 1: prompt-driven TDD (developer drives). Phase 2: TDD Scaffold Agent automates from Jira ACs.</p>
+<p><strong>Story chunking:</strong> Phase 1 = prompts, Phase 2 = automated agent via Jira API.</p></div>
+
+<div class="ss"><h3>👥 PO &amp; QA Roles</h3>
+<table><tr><th>Role</th><th>Activity</th><th>Contribution</th></tr>
+<tr><td>🎯 PO</td><td>AC Quality</td><td>Structured ACs for AI compatibility</td></tr>
+<tr><td>🎯 PO</td><td>Story Readiness</td><td>Review AI-chunked stories</td></tr>
+<tr><td>🎯 PO</td><td>Confluence Hygiene</td><td>Current design docs → Phase 2 source</td></tr>
+<tr><td>🧑‍🔬 QA</td><td>Test Patterns</td><td>Document patterns for agent training</td></tr>
+<tr><td>🧑‍🔬 QA</td><td>AI Test Review</td><td>Review generated tests for gaps</td></tr>
+<tr><td>🧑‍🔬 QA</td><td>Bug Catalog</td><td>Training data for QA Agent</td></tr></table></div>
+
+<div class="mr"><div class="mb"><div class="l">AI Acceptance</div><div class="v g">≥30%</div></div>
+<div class="mb"><div class="l">Test Coverage Δ</div><div class="v g">+5–10%</div></div>
+<div class="mb"><div class="l">PR Cycle Time</div><div class="v g">15–20% ↓</div></div></div></div>
+
+<!-- PHASE 2 -->
+<div class="sec" id="phase2"><div class="sh"><div class="si bl">🔵</div><h2>Phase 2: Assist</h2><span class="pb pb-b">Months 4–6</span></div>
+<p style="color:var(--t2);font-size:15px;margin-bottom:16px;font-style:italic">"Move from prompts to programs. Each agent does one thing excellently."</p>
+
+<div id="p2-agents"><h3 style="margin-bottom:16px">🤖 The Nine Agents</h3>
+<div class="ag">
+<div class="ac"><div class="an">1</div><h4>TDD Scaffold Agent</h4><p>Reads Jira ACs + AGENTS.md → JUnit 5 tests + skeleton impl → draft PR with [TDD-SCAFFOLD] prefix</p><div class="tr">⚡ Story → "Ready for Dev"</div></div>
+<div class="ac"><div class="an">2</div><h4>Code Review Agent</h4><p>Three layers: Structural (AST) → Security (OWASP/SonarQube) → Style (AGENTS.md). Severity: 🔴Critical 🟡Warning 🟢Suggestion</p><div class="tr">⚡ PR opened/updated</div></div>
+<div class="ac"><div class="an">3</div><h4>Story Chunking Agent</h4><p>Jira epic + Confluence docs → vertical slice sub-tasks with ACs, points, dependency diagram</p><div class="tr">⚡ Epic created or story >8pts</div></div>
+<div class="ac"><div class="an">4</div><h4>Requirements &amp; Design Doc</h4><p>Confluence templates → draft design doc. Sections: Problem, Solution, API, Data Model, Test Strategy, Rollout. Flags gaps.</p><div class="tr">⚡ Epic without design doc</div></div>
+<div class="ac"><div class="an">5</div><h4>Confluence Doc Sync</h4><p>Watches API/schema/config changes → auto-updates Confluence + "Last synced: abc123" footer + notification</p><div class="tr">⚡ PR merged (API/schema)</div></div>
+<div class="ac"><div class="an">6</div><h4>Support Ticket Triage</h4><p>Classifies: Booking/Carrier/Rate/SI-BL/Infra. Links PRs, checks SQS/DLQ for booking issues. Suggests priority.</p><div class="tr">⚡ New support/bug ticket</div></div>
+<div class="ac"><div class="an">7</div><h4>QA Automation Agent</h4><p>Detects affected flows → generates Cucumber features + Selenium tests → coverage delta report</p><div class="tr">⚡ PR merged / manual</div></div>
+<div class="ac"><div class="an">8</div><h4>Guardrails &amp; Security</h4><p>Pre-commit: secrets. PR: OWASP + SonarQube. Container: Dockerfile CVEs. Blocks on Critical/High.</p><div class="tr">⚡ Pre-commit + PR</div></div>
+</div>
+
+<div class="ss" style="margin-top:24px"><h3>🔍 Agent #9: Redshift &amp; Data Request</h3>
+<p>Natural language → Redshift SQL. Schema: bookings, carrier_rates, shipment_events, container_tracking, invoice_line_items. Row-level security, DynamoDB cache, RDS audit trail.</p>
+<p><strong>Domain queries:</strong> FCL/LCL splits, carrier performance, rate intelligence, booking amendments, ERP/TMS sync, SI/BL pipeline, visibility, VAS uptake, cargo mix.</p>
+<p><strong>Tech queries:</strong> SQS consumer status, DLQ analysis, volume by carrier/leg, API latency, integration health.</p></div></div>
+
+<div class="ss"><h3>🔧 VS Code Stack</h3>
+<table><tr><th>Extension</th><th>Purpose</th></tr>
+<tr><td>GitHub Copilot (Claude Opus 4.6)</td><td>AI code completion with project context</td></tr>
+<tr><td>MCP Session Extension</td><td>Session persistence + context loading</td></tr>
+<tr><td>Custom Snippets</td><td>Team patterns from AGENTS.md</td></tr>
+<tr><td>SonarLint</td><td>Real-time security + quality</td></tr>
+<tr><td>Jira Extension</td><td>Story context in editor</td></tr></table></div>
+
+<div class="ss"><h3>👥 Phase 2 Roles</h3>
+<table><tr><th>Role</th><th>Activity</th><th>Contribution</th></tr>
+<tr><td>🎯 PO</td><td>Chunking Review</td><td>Approve/adjust AI-generated story chunks</td></tr>
+<tr><td>🎯 PO</td><td>Design Doc Collab</td><td>Fill in business context agent can't infer</td></tr>
+<tr><td>🎯 PO</td><td>AC Refinement</td><td>Poor TDD tests → trace to AC quality → improve</td></tr>
+<tr><td>🎯 PO</td><td>Velocity Dashboard</td><td>Own AI-assisted vs pre-AI comparison</td></tr>
+<tr><td>🧑‍🔬 QA</td><td>Agent Test Review</td><td>Approve AI Cucumber/Selenium tests</td></tr>
+<tr><td>🧑‍🔬 QA</td><td>Coverage Gaps</td><td>Find domain edge cases AI misses</td></tr>
+<tr><td>🧑‍🔬 QA</td><td>Suite Curation</td><td>Promote AI tests to main suite</td></tr></table></div>
+
+<div class="mr"><div class="mb"><div class="l">Story-to-PR</div><div class="v bl">≥20% ↓</div></div>
+<div class="mb"><div class="l">Test Coverage</div><div class="v bl">+10–15%</div></div>
+<div class="mb"><div class="l">Doc Drift</div><div class="v bl">≤7 days</div></div>
+<div class="mb"><div class="l">Security</div><div class="v bl">100% PRs</div></div>
+<div class="mb"><div class="l">Triage</div><div class="v bl">≥40% ↓</div></div></div></div>
+
+<!-- PHASE 3 -->
+<div class="sec" id="phase3"><div class="sh"><div class="si yl">🟡</div><h2>Phase 3: Orchestrate</h2><span class="pb pb-y">Months 7–9</span></div>
+<div class="ss"><h3>⚙️ AWS Step Functions</h3>
+<p>Standard AWS orchestration. Visual workflow, built-in retry, <code>waitForTaskToken</code> for approvals, <code>Parallel</code> state, JSONata transforms, full audit trail. ~$0.025/1K transitions.</p></div>
+
+<div class="ss"><h3>🔄 Story-to-Merge Pipeline</h3>
+<div class="fb">┌────────────────────────────────────────────────────────────────┐
+│                    AWS Step Functions Pipeline                   │
+│                                                                  │
+│  📋 Jira Story "Ready"                                          │
+│       │                                                          │
+│       ▼                                                          │
+│  🧩 Story Chunking Agent ──→ Sub-tasks created in Jira          │
+│       │                                                          │
+│       ▼                                                          │
+│  🧪 TDD Scaffold Agent ──→ Test + skeleton on draft branch      │
+│       │                                                          │
+│       ▼                                                          │
+│  👨‍💻 Developer implements (human step)                          │
+│       │                                                          │
+│       ▼                                                          │
+│  ┌─── Parallel ──────────────────────────────────┐              │
+│  │ 🔒 Security Agent  │ 📐 Code Review Agent     │              │
+│  │ 🧪 QA Agent        │ 📄 Doc Sync Agent        │              │
+│  └───────────────────────────────────────────────┘              │
+│       │                                                          │
+│       ▼                                                          │
+│  🚦 Quality Gate (all agents pass?)                              │
+│       │ NO → Return to developer with consolidated feedback      │
+│       │ YES ↓                                                    │
+│       ▼                                                          │
+│  ⏸️  Human Approval Gate (waitForTaskToken)                      │
+│       │  → Notification (Slack/Teams — TBD)                     │
+│       │  → Approve / Reject via interactive message              │
+│       ▼                                                          │
+│  ✅ Auto-merge + deploy to staging                               │
+└────────────────────────────────────────────────────────────────┘</div></div>
+
+<div class="ss"><h3>🔔 Approvals (Slack/Teams — TBD)</h3>
+<table><tr><th>Approach</th><th>Pros</th><th>Rec?</th></tr>
+<tr><td>Slack/Teams Interactive Messages</td><td>Instant; inline buttons; audit trail</td><td class="ry">✅ Primary</td></tr>
+<tr><td>Custom Web Dashboard</td><td>Full context; multi-approver</td><td class="ry">✅ Complex</td></tr>
+<tr><td>SNS → Lambda → Slack/Teams</td><td>Simple; leverages SNS</td><td class="ry">✅ Quick start</td></tr>
+<tr><td>SES Email</td><td>Universal</td><td class="rw">⚠️ Fallback</td></tr>
+<tr><td>Jira Transition</td><td>Already in dev flow</td><td class="rw">⚠️ Non-urgent</td></tr></table></div>
+
+<div class="mr"><div class="mb"><div class="l">Cycle Time</div><div class="v yl">≥35% ↓</div></div>
+<div class="mb"><div class="l">PR Iterations</div><div class="v yl">≥40% ↓</div></div>
+<div class="mb"><div class="l">Automation</div><div class="v yl">≥70%</div></div>
+<div class="mb"><div class="l">Approval</div><div class="v yl">≤2 hrs</div></div></div></div>
+
+<!-- PHASE 4 -->
+<div class="sec" id="phase4"><div class="sh"><div class="si rd">🔴</div><h2>Phase 4: Evolve</h2><span class="pb pb-r">Months 10–12</span></div>
+<div class="ss"><h3>🧠 Vector Knowledge Base</h3>
+<p><strong>Stack:</strong> Bedrock Titan Embeddings v2 → OpenSearch k-NN (1536-dim, HNSW, cosine). Ingest Confluence, Jira, PRs, post-mortems → chunk → embed → hybrid BM25 + cosine search via RRF.</p>
+<p><strong>Why?</strong> We already run OpenSearch. Adding k-NN is a config change. Titan Embeddings v2 on Bedrock is serverless, pay-per-token.</p></div>
+
+<div class="ss" id="p4-bi"><h3>📊 Business Intelligence</h3>
+<table><tr><th>Type</th><th>Example</th><th>How</th></tr>
+<tr><td>📦 Booking</td><td>"FCL vs LCL by trade lane Q1?"</td><td>Redshift: <code>bookings</code> + <code>transport_legs</code></td></tr>
+<tr><td>🚢 Carrier</td><td>"Highest booking-to-BL conversion?"</td><td>Redshift join: bookings → SI → BL</td></tr>
+<tr><td>💰 Rates</td><td>"Spot rates Shanghai-LA vs last month?"</td><td>Redshift: <code>carrier_rates</code> time-series</td></tr>
+<tr><td>🔄 Amendments</td><td>"Amendments per carrier per month?"</td><td>Redshift: <code>booking_amendments</code></td></tr>
+<tr><td>📋 SI/BL</td><td>"Avg SI → BL time by carrier?"</td><td>Redshift date-diff</td></tr>
+<tr><td>📊 VAS</td><td>"% bookings with VAS? Most popular?"</td><td>Redshift: <code>booking_vas_line_items</code></td></tr>
+<tr><td>🏗️ Cargo</td><td>"Breakbulk volume trend 6 months?"</td><td>Redshift time-series by cargo_type</td></tr></table>
+<div class="fb">User Question
+├──→ Redshift SQL ──→ Numbers + charts
+└──→ Vector Search ──→ Context + explanations
+          ↓
+   Combined: data + narrative</div></div>
+
+<div class="ss"><h3>🤖 Self-Improving Agents</h3>
+<p>Detect patterns → draft skill/prompt → <code>proposals/</code> PR → team review → approve to <code>.github/prompts/</code>. <strong>Never auto-deploy.</strong></p></div>
+
+<div class="ss" id="p4-otel"><h3>📡 AgentOps — OTel GenAI Conventions</h3>
+<table><tr><th>Signal</th><th>Attribute</th><th>Tells Us</th></tr>
+<tr><td>🎯 Model</td><td><code>gen_ai.request.model</code></td><td>Which model per agent</td></tr>
+<tr><td>📊 Tokens</td><td><code>gen_ai.usage.*_tokens</code></td><td>Cost + context window</td></tr>
+<tr><td>⏱️ Latency</td><td><code>gen_ai.client.operation.duration</code></td><td>Agent call time</td></tr>
+<tr><td>🔧 Tools</td><td><code>gen_ai.tool.name</code></td><td>MCP tools invoked</td></tr>
+<tr><td>📐 Eval</td><td><code>gen_ai.evaluation.score</code></td><td>Output quality</td></tr></table>
+<div class="fb">Agent Output → Evaluation Pipeline
+├── Automated (test pass, lint, security scan)
+├── Human feedback (PR accept/reject)
+└── Downstream (did code cause bugs?)
+      ↓
+Evaluation Event: score=0.85, label="accepted_with_minor_changes"</div>
+<table><tr><th>Data</th><th>Storage</th><th>Query</th></tr>
+<tr><td>Spans + metrics</td><td>CloudWatch (OTel Collector)</td><td>Dashboards</td></tr>
+<tr><td>Evaluations</td><td>RDS MySQL</td><td>SQL / Grafana</td></tr>
+<tr><td>Full I/O payloads</td><td>S3</td><td>Athena / Spectrum</td></tr>
+<tr><td>Token + cost</td><td>RDS</td><td>Cost dashboards</td></tr></table>
+<table><tr><th>Phase</th><th>Capture</th><th>How</th></tr>
+<tr><td style="color:var(--b)">Phase 2</td><td>Token usage, latency, prompt frequency</td><td>Lambda logging</td></tr>
+<tr><td style="color:var(--y)">Phase 3</td><td>Step Functions metrics, pipeline rates</td><td>CloudWatch native</td></tr>
+<tr><td style="color:var(--r)">Phase 4</td><td>Full OTel GenAI + evaluations + S3</td><td>OTel Collector</td></tr></table></div>
+
+<div class="mr"><div class="mb"><div class="l">SDLC Cycle</div><div class="v rd">≥50% ↓</div></div>
+<div class="mb"><div class="l">Coverage</div><div class="v rd">≥85%</div></div>
+<div class="mb"><div class="l">Acceptance</div><div class="v rd">≥75%</div></div>
+<div class="mb"><div class="l">BI Self-Svc</div><div class="v rd">≥60%</div></div></div>
+<div class="co w"><span class="co-i">💡</span><p><strong>Why ≥50%?</strong> Phase 3's 35% = pipeline automation. Phase 4 adds: knowledge base cuts context-gathering, self-improving prompts reduce iterations, BI agent eliminates data-request interrupts.</p></div></div>
+
+<!-- QUICK WINS -->
+<div class="sec" id="qw"><div class="sh"><div class="si pp">⚡</div><h2>Quick Wins Timeline</h2></div>
+<div class="tg">
+<div class="tc"><span class="db d30">🗓️ 30 Days</span><ul>
+<li>VS Code + Copilot + Claude Opus 4.6</li><li>Root AGENTS.md committed</li><li>Baseline metrics dashboard</li>
+<li>booking-service.instructions.md + si-validation.instructions.md</li><li>.github/prompts/ (TDD + story-chunking)</li>
+<li>PO briefing: AC writing for AI</li><li>QA documents test patterns</li></ul></div>
+<div class="tc"><span class="db d60">🗓️ 60 Days</span><ul>
+<li>AGENTS.md in 3+ submodules</li><li>Story chunking for all epics</li><li>TDD prompt validated on 5+ stories</li>
+<li>First velocity comparison vs baseline</li><li>Code review prompt tested</li><li>QA reviews AI-generated tests</li></ul></div>
+<div class="tc"><span class="db d90">🗓️ 90 Days — End Phase 1</span><ul>
+<li>Prompt library refined from feedback</li><li>MCP session context demo</li><li>Phase 1 retro + metrics review</li>
+<li>Every story uses AI-assisted TDD</li><li>Confluence hygiene audit</li><li>Phase 2 agent specs drafted</li></ul></div>
+<div class="tc"><span class="db d180">🗓️ 180 Days — End Phase 2</span><ul>
+<li>All 9 agents operational</li><li>Redshift Agent ≥40% data queries</li><li>TDD Scaffold on all stories</li>
+<li>Doc Sync ≤7-day drift</li><li>100% PR security scanning</li><li>QA Agent in regression suite</li>
+<li>Triage classifying ≥80% tickets</li><li>Metrics review vs Phase 1</li><li>Phase 3 pipeline design done</li></ul></div></div></div>
+
+<!-- APPENDIX -->
+<div class="sec" id="appendix"><div class="sh"><div class="si pp">📎</div><h2>Appendix</h2></div>
+<div class="col"><div class="col-h" onclick="this.parentElement.classList.toggle('open')"><h4>📋 A. Six Core AGENTS.md Areas (with examples)</h4><span class="col-a">▶</span></div>
+<div class="col-b"><div class="col-c">
+<p><strong>1. 🏗️ Project Structure</strong></p>
+<pre><code>- src/main/java/com/shipping/booking/ — Booking service core
+- src/test/ — Mirror structure for tests
+- config/ — Environment-specific configurations</code></pre>
+<p><strong>2. 🧪 Testing</strong></p>
+<pre><code>- Framework: JUnit 5 + Mockito
+- Naming: test_{method}_{scenario}_{expected}
+- Coverage: 80% (JaCoCo)
+- Integration: testcontainers for MySQL, LocalStack for SQS/S3</code></pre>
+<p><strong>3. 📐 Code Style</strong></p>
+<pre><code>- Google Java Style Guide, 120 char lines
+- DTOs immutable (builders, not setters)
+- All public APIs have Javadoc</code></pre>
+<p><strong>4. 🔀 Git Workflow</strong></p>
+<pre><code>- Branch: feature/JIRA-123-short-description
+- Commit: [JIRA-123] Imperative description
+- PR: 1 approval + green CI + no SonarQube blockers</code></pre>
+<p><strong>5. 🚀 Build &amp; Deploy</strong></p>
+<pre><code>- mvn clean verify → docker build → Jenkins → ECR → ECS (Blue/Green)</code></pre>
+<p><strong>6. 🚢 Domain Context</strong></p>
+<pre><code>- Lifecycle: Quote → Book → Confirm → SI → BL → Track
+- 80+ carriers via API/EDI
+- Entities: Booking, ShippingInstruction, BillOfLading, Rate, Container</code></pre>
+</div></div></div>
+
+<div class="col"><div class="col-h" onclick="this.parentElement.classList.toggle('open')"><h4>🔍 B. OpenSearch k-NN Config</h4><span class="col-a">▶</span></div>
+<div class="col-b"><div class="col-c">
+<pre><code>{ "mappings": { "properties": { "content_vector": {
+  "type": "knn_vector", "dimension": 1536,
+  "method": { "name": "hnsw", "space_type": "cosinesimil",
+    "engine": "nmslib", "parameters": { "ef_construction": 256, "m": 16 }
+} } } } }</code></pre>
+<table><tr><th>Param</th><th>Value</th><th>Why</th></tr>
+<tr><td>dimension</td><td>1536</td><td>Titan Embeddings v2</td></tr>
+<tr><td>hnsw</td><td>HNSW</td><td>Industry standard ANN</td></tr>
+<tr><td>cosinesimil</td><td>cosine</td><td>Text embedding standard</td></tr>
+<tr><td>ef_construction</td><td>256</td><td>Quality/speed balance</td></tr>
+<tr><td>m</td><td>16</td><td>Standard default</td></tr>
+<tr><td>ef_search</td><td>512</td><td>Good for our corpus</td></tr></table>
+<p>Hybrid: BM25 (keywords) + cosine k-NN (semantic) merged via RRF.</p></div></div></div>
+
+<div class="col"><div class="col-h" onclick="this.parentElement.classList.toggle('open')"><h4>💾 C. Data Storage Strategy</h4><span class="col-a">▶</span></div>
+<div class="col-b"><div class="col-c"><table>
+<tr><th>Data</th><th>Store</th><th>Retention</th><th>Query</th></tr>
+<tr><td>🔥 Pipeline state</td><td>DynamoDB</td><td>30d</td><td>Point lookups</td></tr>
+<tr><td>📋 Audit logs</td><td>RDS MySQL</td><td>1yr</td><td>SQL reporting</td></tr>
+<tr><td>📦 Agent I/O</td><td>S3</td><td>2yr</td><td>Athena/Spectrum</td></tr>
+<tr><td>🔍 Vectors</td><td>OpenSearch</td><td>Rolling</td><td>BM25+cosine</td></tr>
+<tr><td>📊 Metrics</td><td>CloudWatch+RDS</td><td>90d/1yr</td><td>Dashboards</td></tr>
+<tr><td>💾 Cache</td><td>DynamoDB</td><td>7d TTL</td><td>Key lookup</td></tr></table></div></div></div>
+
+<div class="col"><div class="col-h" onclick="this.parentElement.classList.toggle('open')"><h4>📚 D. References</h4><span class="col-a">▶</span></div>
+<div class="col-b"><div class="col-c"><table>
+<tr><td>1</td><td>OTel GenAI Conventions — opentelemetry.io/docs/specs/semconv/gen-ai/</td></tr>
+<tr><td>2</td><td>AWS Prescriptive Guidance: Agentic AI Orchestration</td></tr>
+<tr><td>3</td><td>Deloitte: 26% enterprises in production; 82% plan within 3 years</td></tr>
+<tr><td>4</td><td>AWS Step Functions + Bedrock Integration</td></tr>
+<tr><td>5</td><td>MCP Specification — modelcontextprotocol.io</td></tr></table></div></div></div></div>
+
+<div class="footer"><p>📌 Living document. Feedback via PR.</p>
+<p style="margin-top:8px"><strong>Owner:</strong> Arijit Kundu | <strong>Updated:</strong> March 2026 | <strong>v4.1</strong></p></div>
+</div>
+
+<script>
+const secs=document.querySelectorAll('.sec,.ss[id]');const nls=document.querySelectorAll('a.nl');
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)nls.forEach(l=>{l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>obs.observe(s));
+nls.forEach(l=>{l.addEventListener('click',()=>{if(window.innerWidth<=900)document.querySelector('.sidebar').classList.remove('open')})});
+</script></body></html>
